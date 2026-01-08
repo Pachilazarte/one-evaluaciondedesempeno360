@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación de Desempeño 360° | ONE</title>
+  <link rel="icon" type="image/png" href="./img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CONFIGURACIÓN DE COLORES - MARCA "ONE"
+       Modifica estos valores para cambiar toda la paleta
+       ============================================ */
+    :root {
+      --color-negro: #000000;
+      --color-gris-oscuro: #1a181d;
+      --color-blanco: #fefeff;
+      --color-fucsia: #e17bd7;
+      --color-turquesa: #6be1e3;
+      --color-amarillo: #e4c76a;
+      --color-gris-azulado: #a4a8c0;
+      --color-gris-lavanda: #c6c9d7;
+      
+      /* Fuentes */
+      --font-titulo: 'Exo 2', sans-serif;
+      --font-subtitulo: 'Futura', 'Segoe UI', 'Arial', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-subtitulo);
+      background: var(--color-blanco);
+      color: var(--color-gris-oscuro);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       FONDO ANIMADO
+       ============================================ */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--color-gris-oscuro) 0%, var(--color-negro) 100%);
+    }
+
+    .animated-bg::before {
+      content: '';
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle, var(--color-fucsia) 0%, transparent 70%);
+      opacity: 0.08;
+      animation: float 8s ease-in-out infinite;
+      top: -25%;
+      left: -25%;
+    }
+
+    .animated-bg::after {
+      content: '';
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle, var(--color-turquesa) 0%, transparent 70%);
+      opacity: 0.08;
+      animation: float 10s ease-in-out infinite reverse;
+      bottom: -10%;
+      right: -10%;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -30px) scale(1.1); }
+    }
+
+    /* ============================================
+       HEADER
+       ============================================ */
+    header {
+      background: linear-gradient(135deg, var(--color-gris-oscuro), var(--color-negro));
+      color: var(--color-blanco);
+      padding: 30px 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 4px solid var(--color-fucsia);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-one {
+      font-family: var(--font-titulo);
+      font-size: 2.5em;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--color-fucsia), var(--color-turquesa));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+
+    .logo-section img {
+      height: 55px;
+    }
+
+    .logo-section h1 {
+      font-family: var(--font-titulo);
+      font-size: 1.6em;
+      font-weight: 700;
+      color: var(--color-blanco);
+      letter-spacing: 0.5px;
+    }
+
+    /* ============================================
+       CONTAINER PRINCIPAL
+       ============================================ */
+    .main-container {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--color-blanco);
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--color-turquesa), var(--color-fucsia), var(--color-amarillo));
+    }
+
+    .page-title {
+      text-align: center;
+      font-family: var(--font-titulo);
+      font-size: 3em;
+      font-weight: 800;
+      margin-bottom: 15px;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .page-title .gradient-text {
+      background: linear-gradient(135deg, var(--color-fucsia), var(--color-turquesa));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-subtitle {
+      text-align: center;
+      color: var(--color-gris-azulado);
+      font-size: 1.2em;
+      margin-bottom: 50px;
+      font-weight: 400;
+    }
+
+
+    
+    /* ============================================
+       SECCIONES Y FORMULARIOS
+       ============================================ */
+    .form-section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, var(--color-fucsia), var(--color-turquesa));
+      color: var(--color-blanco);
+      padding: 20px 30px;
+      border-radius: 12px;
+      font-family: var(--font-titulo);
+      font-size: 1.5em;
+      font-weight: 700;
+      margin: 40px 0 30px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 8px 25px rgba(225, 123, 215, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .section-header:hover {
+      transform: translateX(5px);
+    }
+
+    .section-header::before {
+      content: "▸";
+      font-size: 1.3em;
+      color: var(--color-amarillo);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: var(--color-gris-oscuro);
+      margin-bottom: 10px;
+      font-size: 1em;
+      font-family: var(--font-titulo);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid var(--color-gris-lavanda);
+      border-radius: 10px;
+      font-size: 1em;
+      font-family: var(--font-subtitulo);
+      transition: all 0.3s ease;
+      background: var(--color-blanco);
+      color: var(--color-gris-oscuro);
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--color-fucsia);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(225, 123, 215, 0.15);
+      transform: translateY(-2px);
+    }
+
+    input[type="text"]:disabled,
+    select:disabled {
+      background: #f5f5f5;
+      cursor: not-allowed;
+      color: var(--color-gris-azulado);
+      border-color: var(--color-gris-lavanda);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    /* ============================================
+       ÁREA SELECTOR
+       ============================================ */
+    .area-selector {
+      position: relative;
+    }
+
+    .loading-indicator {
+      display: none;
+      color: var(--color-fucsia);
+      font-size: 0.9em;
+      margin-top: 10px;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .loading-indicator.active {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .loading-indicator::before {
+      content: "●";
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ============================================
+       PREGUNTAS DE EVALUACIÓN
+       ============================================ */
+    .question-block {
+      background: linear-gradient(135deg, rgba(107,225,227,0.05), rgba(225,123,215,0.05));
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      border-left: 5px solid var(--color-turquesa);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .question-block:hover {
+      border-left-color: var(--color-fucsia);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      transform: translateX(5px);
+    }
+
+    .question-block:nth-child(2n) {
+      background: linear-gradient(135deg, rgba(225,123,215,0.05), rgba(228,199,106,0.05));
+      border-left-color: var(--color-fucsia);
+    }
+
+    .question-block:nth-child(2n):hover {
+      border-left-color: var(--color-turquesa);
+    }
+
+    .question-block p {
+      font-size: 1.05em;
+      color: var(--color-gris-oscuro);
+      margin-bottom: 15px;
+      line-height: 1.7;
+    }
+
+    .question-block p strong {
+      color: var(--color-fucsia);
+      font-family: var(--font-titulo);
+      font-weight: 700;
+    }
+
+    .question-block select {
+      background: var(--color-blanco);
+      border-width: 2px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      background: var(--color-blanco);
+    }
+
+    /* ============================================
+       PROFILE BOX
+       ============================================ */
+    .profile-box {
+      background: linear-gradient(135deg, rgba(107,225,227,0.1), rgba(225,123,215,0.1));
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 15px;
+      border: 2px solid var(--color-fucsia);
+      color: var(--color-gris-oscuro);
+      font-size: 1em;
+      line-height: 1.8;
+      box-shadow: 0 5px 20px rgba(225, 123, 215, 0.2);
+    }
+
+    .profile-box.empty {
+      border: 2px dashed var(--color-gris-lavanda);
+      background: rgba(255,255,255,0.5);
+      color: var(--color-gris-azulado);
+      font-style: italic;
+      box-shadow: none;
+    }
+
+    .profile-box strong {
+      color: var(--color-fucsia);
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      font-family: var(--font-titulo);
+      font-weight: 700;
+    }
+
+    /* ============================================
+       BOTÓN SUBMIT
+       ============================================ */
+    .submit-button {
+      background: linear-gradient(135deg, var(--color-fucsia), var(--color-turquesa));
+      color: var(--color-blanco);
+      padding: 20px 50px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2em;
+      font-weight: 800;
+      font-family: var(--font-titulo);
+      cursor: pointer;
+      width: 100%;
+      margin-top: 40px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(225, 123, 215, 0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .submit-button:hover::before {
+      left: 100%;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(225, 123, 215, 0.6);
+    }
+
+    .submit-button:active {
+      transform: translateY(-1px);
+    }
+
+    .submit-button:disabled {
+      background: var(--color-gris-lavanda);
+      cursor: not-allowed;
+      box-shadow: none;
+      color: var(--color-gris-azulado);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    footer {
+      background: linear-gradient(135deg, var(--color-gris-oscuro), var(--color-negro));
+      color: var(--color-blanco);
+      padding: 10px 20px;
+      margin-top: 80px;
+      text-align: center;
+      border-top: 4px solid var(--color-fucsia);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-titulo);
+      font-size: 2em;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--color-fucsia), var(--color-turquesa));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-main {
+      font-size: 1em;
+      color: var(--color-gris-lavanda);
+    }
+
+    .footer-main strong {
+      color: var(--color-fucsia);
+      font-weight: 700;
+      font-family: var(--font-titulo);
+    }
+
+    .footer-credits {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9em;
+      color: var(--color-gris-lavanda);
+    }
+
+    .footer-credits a {
+      color: var(--color-turquesa);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.3s ease;
+      font-weight: 400;
+    }
+
+    .footer-credits a:hover {
+      color: var(--color-amarillo);
+      transform: translateY(-2px);
+    }
+
+    .footer-credits img {
+      height: 24px;
+      vertical-align: middle;
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-credits a:hover img {
+      opacity: 1;
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .logo-one {
+        font-size: 2em;
+      }
+
+      .logo-section h1 {
+        font-size: 1.3em;
+      }
+
+      .card {
+        padding: 30px 25px;
+      }
+
+      .page-title {
+        font-size: 2.2em;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        font-size: 1.3em;
+        padding: 18px 25px;
+      }
+
+      .submit-button {
+        padding: 18px 40px;
+        font-size: 1.1em;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ============================================
+       ANIMACIONES ADICIONALES
+       ============================================ */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .form-section {
+      animation: fadeInUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .form-section:nth-child(1) { animation-delay: 0.1s; }
+    .form-section:nth-child(2) { animation-delay: 0.2s; }
+    .form-section:nth-child(3) { animation-delay: 0.3s; }
+    .form-section:nth-child(4) { animation-delay: 0.4s; }
+    .form-section:nth-child(5) { animation-delay: 0.5s; }
+
+    .logo-chiquito {
+      height: 20px;
+      width: auto;
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fondo animado -->
+<div class="animated-bg"></div>
+
+<!-- Header -->
+<header>
+  <div class="header-content">
+    <div class="logo-section">
+      <div class="logo-one"></div>
+      <img src="./img/one-logocolor.png" alt="ONE">
+    </div>
+  </div>
+</header>
+
+<!-- Container principal -->
+<div class="main-container">
+  <div class="card">
+    <h1 class="page-title">
+      Evaluación de Desempeño <span class="gradient-text">360°</span>
+    </h1>
+    <p class="page-subtitle">
+      Complete el formulario para evaluar el desempeño del colaborador seleccionado
+    </p>
+
+    <!-- SECCIÓN 1: Datos del Evaluador -->
+    <div class="form-section">
+      <h2 class="section-header">Datos del Evaluador</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombreEvaluador">Nombre Completo del Evaluador *</label>
+          <input type="text" id="nombreEvaluador" placeholder="Ingrese su nombre completo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="rolEvaluador">Rol del Evaluador *</label>
+          <select id="rolEvaluador" required>
+            <option value="">Seleccione su rol</option>
+            <option value="Jefe Directo">Jefe Directo</option>
+            <option value="Compañero/Par">Compañero/Par</option>
+            <option value="Subordinado">Subordinado</option>
+            <option value="Cliente Interno">Cliente Interno</option>
+            <option value="Autoevaluación">Autoevaluación</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: Datos de la Persona Evaluada -->
+    <div class="form-section">
+      <h2 class="section-header">Datos de la Persona Evaluada</h2>
+
+      <div class="form-row">
+        <div class="form-group area-selector">
+          <label for="area">Área *</label>
+          <select id="area" onchange="cargarMiembrosArea()" required>
+            <option value="">Cargando áreas...</option>
+          </select>
+          <div id="loadingAreas" class="loading-indicator">Cargando áreas disponibles...</div>
+        </div>
+
+        <div class="form-group">
+          <label for="evaluado">Persona a Evaluar *</label>
+          <select id="evaluado" onchange="actualizarPuesto()" disabled required>
+            <option value="">Primero seleccione un área</option>
+          </select>
+          <div id="loadingMiembros" class="loading-indicator">Cargando miembros del área...</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dni">DNI</label>
+          <input type="text" id="dni" placeholder="El DNI se cargará automáticamente" disabled readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="puesto">Puesto</label>
+          <input type="text" id="puesto" placeholder="El puesto se cargará automáticamente" disabled readonly>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div id="perfilPuesto" class="profile-box empty">
+          Seleccione una persona para visualizar el desarrollo esperado del puesto.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: Competencia - Resultados -->
+    <div class="form-section">
+      <h2 class="section-header">Competencia: Resultados</h2>
+      
+      <div class="question-block">
+        <p><strong>1.</strong> Demuestra capacidad para alcanzar los objetivos establecidos en tiempo y forma.</p>
+        <select name="p1" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Supera consistentemente los objetivos</option>
+          <option value="4">4 - Muy Bueno: Cumple y ocasionalmente supera los objetivos</option>
+          <option value="3">3 - Bueno: Cumple los objetivos establecidos</option>
+          <option value="2">2 - Regular: Cumple parcialmente los objetivos</option>
+          <option value="1">1 - Insuficiente: No cumple con los objetivos</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>2.</strong> Es eficiente en el uso de recursos para lograr resultados.</p>
+        <select name="p2" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Optimiza recursos de manera sobresaliente</option>
+          <option value="4">4 - Muy Bueno: Usa recursos de forma eficiente</option>
+          <option value="3">3 - Bueno: Uso adecuado de recursos</option>
+          <option value="2">2 - Regular: Podría mejorar el uso de recursos</option>
+          <option value="1">1 - Insuficiente: Uso inadecuado de recursos</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>3.</strong> Toma iniciativa para mejorar procesos y resultados.</p>
+        <select name="p3" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Proactivo y genera mejoras constantemente</option>
+          <option value="4">4 - Muy Bueno: Frecuentemente propone mejoras</option>
+          <option value="3">3 - Bueno: Toma iniciativa cuando es necesario</option>
+          <option value="2">2 - Regular: Poca iniciativa propia</option>
+          <option value="1">1 - Insuficiente: No muestra iniciativa</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>4.</strong> Mantiene la calidad en sus entregas de trabajo.</p>
+        <select name="p4" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Calidad excepcional consistente</option>
+          <option value="4">4 - Muy Bueno: Alta calidad en sus entregas</option>
+          <option value="3">3 - Bueno: Calidad aceptable</option>
+          <option value="2">2 - Regular: Calidad variable</option>
+          <option value="1">1 - Insuficiente: Calidad deficiente</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="comentarios1">Comentarios Adicionales sobre Resultados</label>
+        <textarea id="comentarios1" placeholder="Agregue comentarios, ejemplos o sugerencias específicas..."></textarea>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 4: Competencia - Trabajo en Equipo -->
+    <div class="form-section">
+      <h2 class="section-header">Competencia: Trabajo en Equipo</h2>
+
+      <div class="question-block">
+        <p><strong>5.</strong> Colabora efectivamente con sus compañeros de trabajo.</p>
+        <select name="p5" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Fomenta la colaboración constantemente</option>
+          <option value="4">4 - Muy Bueno: Colabora de manera activa</option>
+          <option value="3">3 - Bueno: Colabora cuando se le solicita</option>
+          <option value="2">2 - Regular: Colaboración limitada</option>
+          <option value="1">1 - Insuficiente: No colabora con el equipo</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>6.</strong> Comparte información y conocimientos con el equipo.</p>
+        <select name="p6" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Comparte proactivamente información valiosa</option>
+          <option value="4">4 - Muy Bueno: Comparte información regularmente</option>
+          <option value="3">3 - Bueno: Comparte cuando es necesario</option>
+          <option value="2">2 - Regular: Comparte información limitada</option>
+          <option value="1">1 - Insuficiente: No comparte información</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>7.</strong> Contribuye a un ambiente de trabajo positivo.</p>
+        <select name="p7" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Influencia muy positiva en el ambiente</option>
+          <option value="4">4 - Muy Bueno: Contribuye positivamente</option>
+          <option value="3">3 - Bueno: Ambiente neutral</option>
+          <option value="2">2 - Regular: A veces afecta negativamente</option>
+          <option value="1">1 - Insuficiente: Impacto negativo en el ambiente</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>8.</strong> Respeta y valora las opiniones de los demás.</p>
+        <select name="p8" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Muy respetuoso y valorativo</option>
+          <option value="4">4 - Muy Bueno: Respetuoso con las opiniones</option>
+          <option value="3">3 - Bueno: Respeta adecuadamente</option>
+          <option value="2">2 - Regular: Poco respetuoso ocasionalmente</option>
+          <option value="1">1 - Insuficiente: No respeta opiniones ajenas</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="comentarios2">Comentarios Adicionales sobre Trabajo en Equipo</label>
+        <textarea id="comentarios2" placeholder="Agregue comentarios, ejemplos o sugerencias específicas..."></textarea>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 5: Competencia - Comunicación -->
+    <div class="form-section">
+      <h2 class="section-header">Competencia: Comunicación</h2>
+
+      <div class="question-block">
+        <p><strong>9.</strong> Se expresa de manera clara y efectiva.</p>
+        <select name="p9" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Comunicación excepcional</option>
+          <option value="4">4 - Muy Bueno: Comunicación muy clara</option>
+          <option value="3">3 - Bueno: Comunicación adecuada</option>
+          <option value="2">2 - Regular: Comunicación poco clara</option>
+          <option value="1">1 - Insuficiente: Comunicación deficiente</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>10.</strong> Escucha activamente a sus interlocutores.</p>
+        <select name="p10" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Escucha muy atenta y comprensiva</option>
+          <option value="4">4 - Muy Bueno: Escucha activamente</option>
+          <option value="3">3 - Bueno: Escucha adecuadamente</option>
+          <option value="2">2 - Regular: Escucha limitada</option>
+          <option value="1">1 - Insuficiente: No escucha a los demás</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>11.</strong> Mantiene una comunicación oportuna y transparente.</p>
+        <select name="p11" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Comunicación muy oportuna y transparente</option>
+          <option value="4">4 - Muy Bueno: Comunicación oportuna</option>
+          <option value="3">3 - Bueno: Comunicación aceptable</option>
+          <option value="2">2 - Regular: Comunicación tardía ocasionalmente</option>
+          <option value="1">1 - Insuficiente: Comunicación deficiente</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>12.</strong> Adapta su comunicación según el contexto y audiencia.</p>
+        <select name="p12" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Adaptación excepcional</option>
+          <option value="4">4 - Muy Bueno: Buena adaptación</option>
+          <option value="3">3 - Bueno: Adaptación adecuada</option>
+          <option value="2">2 - Regular: Poca adaptación</option>
+          <option value="1">1 - Insuficiente: No adapta su comunicación</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="comentarios3">Comentarios Adicionales sobre Comunicación</label>
+        <textarea id="comentarios3" placeholder="Agregue comentarios, ejemplos o sugerencias específicas..."></textarea>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 6: Competencia - Desarrollo Profesional -->
+    <div class="form-section">
+      <h2 class="section-header">Competencia: Desarrollo Profesional</h2>
+
+      <div class="question-block">
+        <p><strong>13.</strong> Busca oportunidades de aprendizaje y mejora continua.</p>
+        <select name="p13" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Muy proactivo en su desarrollo</option>
+          <option value="4">4 - Muy Bueno: Busca activamente aprender</option>
+          <option value="3">3 - Bueno: Participa en capacitaciones</option>
+          <option value="2">2 - Regular: Poco interés en desarrollo</option>
+          <option value="1">1 - Insuficiente: No busca mejorar</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>14.</strong> Aplica nuevos conocimientos y habilidades en su trabajo.</p>
+        <select name="p14" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Implementa aprendizajes constantemente</option>
+          <option value="4">4 - Muy Bueno: Aplica nuevos conocimientos</option>
+          <option value="3">3 - Bueno: Aplicación ocasional</option>
+          <option value="2">2 - Regular: Poca aplicación práctica</option>
+          <option value="1">1 - Insuficiente: No aplica lo aprendido</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>15.</strong> Se adapta a los cambios y nuevas situaciones.</p>
+        <select name="p15" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Muy adaptable y flexible</option>
+          <option value="4">4 - Muy Bueno: Se adapta bien</option>
+          <option value="3">3 - Bueno: Adaptación aceptable</option>
+          <option value="2">2 - Regular: Resistencia al cambio</option>
+          <option value="1">1 - Insuficiente: No se adapta</option>
+        </select>
+      </div>
+
+      <div class="question-block">
+        <p><strong>16.</strong> Demuestra compromiso con su crecimiento profesional.</p>
+        <select name="p16" required>
+          <option value="">Seleccione una opción</option>
+          <option value="5">5 - Excelente: Muy comprometido con su desarrollo</option>
+          <option value="4">4 - Muy Bueno: Comprometido</option>
+          <option value="3">3 - Bueno: Compromiso adecuado</option>
+          <option value="2">2 - Regular: Poco compromiso</option>
+          <option value="1">1 - Insuficiente: Sin compromiso</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="comentarios4">Comentarios Adicionales sobre Desarrollo Profesional</label>
+        <textarea id="comentarios4" placeholder="Agregue comentarios, ejemplos o sugerencias específicas..."></textarea>
+      </div>
+    </div>
+
+    <!-- Botón de envío -->
+    <button type="button" class="submit-button" onclick="enviar()">
+      ✓ Enviar Evaluación
+    </button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <p class="footer-main">
+      Evaluación de Desempeño 360° | 
+      <img src="./img/one-logocolor.png" alt="ONE" class="logo-chiquito">
+    </p>
+
+    <div class="footer-credits">
+      Desarrollado por 
+      <a href="https://escencialconsultora.com.ar" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none;">
+        
+        <img src="./img/one-logocolor.png" alt="ONE" style="height: 24px; width: auto;">
+        
+        <span style="font-weight: bold; color: var(--color-turquesa);">by</span>
+        
+        <img src="./img/escencial-logoblanco.png" alt="Escencial Consultora" style="height: 58px; width: auto;">
+        
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============================================
+  // URLs de Google Apps Script
+  // ============================================
+  const URL_LEER_PERSONAS = "https://script.google.com/macros/s/AKfycbwM2Yl9GTLzYwSkGtpvICG9RWAm46lvKXIDnOdsFySS97Fk6Y5H0pD16HKOWd6d-SGo/exec";
+  
+  // URL para enviar evaluaciones
+  const URL_ENVIAR_EVALUACION = "https://script.google.com/macros/s/AKfycbzaZo0AtfeABubirU8Z-unz5imMtz-KiNqlUlpXMpszONFPMoaoFSQZV6-j-5ngJ73b/exec";
+
+  // Variable global para almacenar todos los datos de personas
+  let datosPersonas = [];
+
+  // Cargar áreas al iniciar la página
+  window.onload = function() {
+    cargarAreas();
+  };
+
+  // Función para cargar todas las áreas únicas
+  async function cargarAreas() {
+    const loadingAreas = document.getElementById('loadingAreas');
+    const areaSelect = document.getElementById('area');
+    
+    loadingAreas.classList.add('active');
+    
+    try {
+      const response = await fetch(URL_LEER_PERSONAS);
+      const data = await response.json();
+      
+      // Los datos vienen en formato array de objetos
+      datosPersonas = data || [];
+      
+      // Extraer áreas únicas - usando el campo en mayúsculas "ÁREA"
+      const areasUnicas = [...new Set(datosPersonas.map(persona => persona["ÁREA"]).filter(area => area))];
+      areasUnicas.sort();
+      
+      // Limpiar select y agregar opciones
+      areaSelect.innerHTML = '<option value="">Seleccione un área</option>';
+      areasUnicas.forEach(area => {
+        const option = document.createElement('option');
+        option.value = area;
+        option.textContent = area;
+        areaSelect.appendChild(option);
+      });
+      
+      loadingAreas.classList.remove('active');
+    } catch (error) {
+      console.error('Error al cargar áreas:', error);
+      alert('Error al cargar las áreas. Por favor, recargue la página.');
+      loadingAreas.classList.remove('active');
+    }
+  }
+
+  // Función para cargar miembros del área seleccionada
+  function cargarMiembrosArea() {
+    const areaSelect = document.getElementById('area');
+    const evaluadoSelect = document.getElementById('evaluado');
+    const loadingMiembros = document.getElementById('loadingMiembros');
+    const dniInput = document.getElementById('dni');
+    const puestoInput = document.getElementById('puesto');
+    const perfilBox = document.getElementById('perfilPuesto');
+    
+    const areaSeleccionada = areaSelect.value;
+    
+    // Resetear campos
+    evaluadoSelect.innerHTML = '<option value="">Seleccione una persona</option>';
+    dniInput.value = '';
+    puestoInput.value = '';
+    perfilBox.textContent = 'Seleccione una persona para visualizar el desarrollo esperado del puesto.';
+    perfilBox.className = 'profile-box empty';
+    
+    if (!areaSeleccionada) {
+      evaluadoSelect.disabled = true;
+      dniInput.disabled = true;
+      puestoInput.disabled = true;
+      return;
+    }
+    
+    loadingMiembros.classList.add('active');
+    
+    // Filtrar personas por área - usando campo en mayúsculas
+    const miembrosArea = datosPersonas.filter(persona => persona["ÁREA"] === areaSeleccionada);
+    
+    // Ordenar por nombre - usando campo en mayúsculas
+    miembrosArea.sort((a, b) => a["APELLIDO Y NOMBRE"].localeCompare(b["APELLIDO Y NOMBRE"]));
+    
+    // Agregar opciones al select
+    miembrosArea.forEach(persona => {
+      const option = document.createElement('option');
+      option.value = persona["LEGAJO"]; // LEGAJO en mayúsculas
+      option.textContent = persona["APELLIDO Y NOMBRE"]; // APELLIDO Y NOMBRE en mayúsculas
+      option.dataset.dni = persona["DNI"] || ''; // DNI
+      option.dataset.puesto = persona["DESCRIPTIVO DE PUESTO"] || ''; // DESCRIPTIVO DE PUESTO
+      option.dataset.desarrollo = persona["DESARROLLO ESPERADO"] || ''; // DESARROLLO ESPERADO
+      evaluadoSelect.appendChild(option);
+    });
+    
+    evaluadoSelect.disabled = false;
+    loadingMiembros.classList.remove('active');
+  }
+
+  // Función para actualizar puesto cuando se selecciona un empleado
+  function actualizarPuesto() {
+    const evaluadoSelect = document.getElementById('evaluado');
+    const dniInput = document.getElementById('dni');
+    const puestoInput = document.getElementById('puesto');
+    const perfilBox = document.getElementById('perfilPuesto');
+    
+    const optionSeleccionada = evaluadoSelect.options[evaluadoSelect.selectedIndex];
+    
+    if (evaluadoSelect.value && optionSeleccionada) {
+      const dni = optionSeleccionada.dataset.dni || '';
+      const puesto = optionSeleccionada.dataset.puesto || '';
+      const desarrollo = optionSeleccionada.dataset.desarrollo || '';
+      
+      dniInput.value = dni;
+      dniInput.disabled = false;
+      
+      puestoInput.value = puesto;
+      puestoInput.disabled = false;
+      
+      if (desarrollo) {
+        perfilBox.innerHTML = `<strong>Desarrollo Esperado:</strong> ${desarrollo}`;
+        perfilBox.className = 'profile-box';
+      } else {
+        perfilBox.innerHTML = `<strong>Puesto:</strong> ${puesto}<br><em>No hay información de desarrollo esperado disponible.</em>`;
+        perfilBox.className = 'profile-box';
+      }
+    } else {
+      dniInput.value = '';
+      dniInput.disabled = true;
+      
+      puestoInput.value = '';
+      puestoInput.disabled = true;
+      perfilBox.textContent = 'Seleccione una persona para visualizar el desarrollo esperado del puesto.';
+      perfilBox.className = 'profile-box empty';
+    }
+  }
+
+  // Función para enviar datos a Google Sheets
+  async function enviarDatos(datosArray) {
+    const paquete = { 
+       fila: datosArray 
+    };
+    
+    try {
+      const res = await fetch(URL_ENVIAR_EVALUACION, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(paquete)
+      });
+      
+      if (res.ok) {
+         alert("✅ Evaluación guardada correctamente");
+         limpiarFormulario();
+      } else {
+         throw new Error("Error en la respuesta del servidor");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("❌ Error al enviar la evaluación. Por favor, intente nuevamente.");
+    }
+  }
+
+  // Función para limpiar el formulario después de enviar
+  function limpiarFormulario() {
+    document.getElementById("nombreEvaluador").value = "";
+    document.getElementById("rolEvaluador").selectedIndex = 0;
+    document.getElementById("area").selectedIndex = 0;
+    document.getElementById("evaluado").innerHTML = '<option value="">Primero seleccione un área</option>';
+    document.getElementById("evaluado").disabled = true;
+    document.getElementById("dni").value = "";
+    document.getElementById("dni").disabled = true;
+    document.getElementById("puesto").value = "";
+    document.getElementById("puesto").disabled = true;
+    document.getElementById("comentarios1").value = "";
+    document.getElementById("comentarios2").value = "";
+    document.getElementById("comentarios3").value = "";
+    document.getElementById("comentarios4").value = "";
+    
+    // Resetear profile box
+    const perfilBox = document.getElementById('perfilPuesto');
+    perfilBox.textContent = 'Seleccione una persona para visualizar el desarrollo esperado del puesto.';
+    perfilBox.className = 'profile-box empty';
+    
+    // Resetear todas las preguntas
+    for (let i = 1; i <= 16; i++) {
+      document.querySelector(`select[name="p${i}"]`).selectedIndex = 0;
+    }
+    
+    // Scroll hacia arriba
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Función para validar y enviar la evaluación
+  function enviar() {
+    const nombreEvaluador = document.getElementById("nombreEvaluador").value.trim();
+    const rolEvaluador = document.getElementById("rolEvaluador").value;
+    const area = document.getElementById("area").value;
+    const evaluadoSelect = document.getElementById("evaluado");
+    const evaluadoLegajo = evaluadoSelect.value;
+    const evaluadoNombre = evaluadoSelect.options[evaluadoSelect.selectedIndex]?.text || '';
+    const dni = document.getElementById("dni").value;
+    const puesto = document.getElementById("puesto").value;
+    const comentarios1 = document.getElementById("comentarios1").value;
+    const comentarios2 = document.getElementById("comentarios2").value;
+    const comentarios3 = document.getElementById("comentarios3").value;
+    const comentarios4 = document.getElementById("comentarios4").value;
+
+    // Validaciones
+    if (!nombreEvaluador) {
+      alert("⚠️ Por favor, ingrese su nombre como evaluador");
+      document.getElementById("nombreEvaluador").focus();
+      return;
+    }
+
+    if (!rolEvaluador) {
+      alert("⚠️ Por favor, seleccione su rol como evaluador");
+      document.getElementById("rolEvaluador").focus();
+      return;
+    }
+
+    if (!area) {
+      alert("⚠️ Por favor, seleccione un área");
+      document.getElementById("area").focus();
+      return;
+    }
+
+    if (!evaluadoLegajo) {
+      alert("⚠️ Por favor, seleccione una persona a evaluar");
+      document.getElementById("evaluado").focus();
+      return;
+    }
+
+    // Recoger todas las respuestas
+    const respuestas = [];
+    for (let i = 1; i <= 16; i++) {
+      const respuesta = document.querySelector(`select[name="p${i}"]`).value;
+      if (!respuesta) {
+        alert(`⚠️ Por favor, responda la pregunta ${i}`);
+        document.querySelector(`select[name="p${i}"]`).focus();
+        return;
+      }
+      respuestas.push(respuesta);
+    }
+
+    // Crear fecha actual en formato legible
+    const ahora = new Date();
+    const fecha = ahora.toLocaleString('es-AR', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+
+    // Crear array con el orden especificado
+    const registro = [
+      fecha,
+      evaluadoNombre,
+      dni,
+      puesto,
+      rolEvaluador,
+      nombreEvaluador,
+      respuestas[0],  respuestas[1],  respuestas[2],  respuestas[3],
+      comentarios1,
+      respuestas[4],  respuestas[5],  respuestas[6],  respuestas[7],
+      comentarios2,
+      respuestas[8],  respuestas[9],  respuestas[10], respuestas[11],
+      comentarios3,
+      respuestas[12], respuestas[13], respuestas[14], respuestas[15],
+      comentarios4
+    ];
+
+    // Deshabilitar botón durante el envío
+    const boton = event.target;
+    boton.disabled = true;
+    boton.textContent = "Enviando...";
+
+    // Enviar a Google Sheets
+    enviarDatos(registro).finally(() => {
+      boton.disabled = false;
+      boton.textContent = "✓ Enviar Evaluación";
+    });
+  }
+</script>
+
+</body>
+</html>
